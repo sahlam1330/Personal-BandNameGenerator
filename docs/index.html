@@ -2,29 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Band Name Generator</title>
-  <!-- Paste anything else from partials/header.ejs here (CSS links, nav, etc.) -->
-   <link rel="stylesheet" href="style.css">
+  <!-- Use the <link> from header.ejs, but REMOVE the leading slash:
+       href="/styles/main.css"  ->  href="styles/main.css" -->
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-
-  <!-- Default heading; replaced after the first click -->
+  <!-- Any other markup from header.ejs goes here -->
 
   <h1 id="title">Welcome to the Band Generator &#9996;</h1>
 
-  <button type="button" id="generate">Generate Name</button>
+  <form id="generator-form">
+    <input type="submit" value="Generate Name">
+  </form>
 
-  <!-- Paste anything from partials/footer.ejs here -->
+  <!-- Markup from footer.ejs goes here. For the dynamic year: -->
+  <footer>
+    <p>Copyright <span id="year"></span></p>
+  </footer>
 
-
-<script src="index.js"></script>
-<script>
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
-
-  document.getElementById('generate').addEventListener('click', () => {
-    document.getElementById('title').textContent = `${pick(adjectives)} ${pick(nouns)}`;
-  });
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
