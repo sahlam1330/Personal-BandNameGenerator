@@ -17,7 +17,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.get("/", (req, res) => {
 
   //Step 1 - Make the get route work and render the index.ejs file.
-  res.render("index.ejs");
+  res.render("/docs/index.ejs");
 });
 
 app.post("/submit", (req, res) => {
@@ -30,7 +30,7 @@ app.post("/submit", (req, res) => {
   //3. Test to make sure that the random words display in the h1 element in index.ejs
   const randomNoun = noun[Math.floor(Math.random() * noun.length)];
   const randomAdj = adj[Math.floor(Math.random() * adj.length)];
-  res.render("index.ejs", { bandNameNoun: randomNoun, bandNameAdj: randomAdj });
+  res.render("/docs/index.ejs", { bandNameNoun: randomNoun, bandNameAdj: randomAdj });
 });
 
 app.listen(port, () => {
