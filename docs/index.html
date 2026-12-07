@@ -16,12 +16,5 @@
   <!-- Paste anything from partials/footer.ejs here -->
 
 <script src="index.js"></script>
-<script>
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
-
-  document.getElementById('generate').addEventListener('click', () => {
-    document.getElementById('title').textContent = `${pick(adjectives)} ${pick(nouns)}`;
-  });
-</script>
 </body>
 </html>
