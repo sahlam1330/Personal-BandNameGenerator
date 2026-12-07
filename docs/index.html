@@ -5,16 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Band Name Generator</title>
   <!-- Paste anything else from partials/header.ejs here (CSS links, nav, etc.) -->
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- Default heading; replaced after the first click -->
+   <%- include("partials/header.ejs") %>
   <h1 id="title">Welcome to the Band Generator &#9996;</h1>
 
   <button type="button" id="generate">Generate Name</button>
 
   <!-- Paste anything from partials/footer.ejs here -->
+   <%- include("partials/footer.ejs") %>
 
 <script src="index.js"></script>
+<script>
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+  document.getElementById('generate').addEventListener('click', () => {
+    document.getElementById('title').textContent = `${pick(adjectives)} ${pick(nouns)}`;
+  });
+</script>
 </body>
 </html>
